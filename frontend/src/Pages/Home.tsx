@@ -1,1 +1,7 @@
-export function Home() {}
+export function Home() {
+    return (
+        <div>
+            <h1>Bienvenu</h1>
+        </div>
+    )
+}

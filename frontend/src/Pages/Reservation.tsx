@@ -1,1 +1,5 @@
-export function Reservation(){}
+export function Reservation(){
+    return (
+        <div></div>
+    )   
+}

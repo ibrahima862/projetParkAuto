@@ -1,1 +1,5 @@
-export function Parking(){}
+export function Parking(){
+    return (
+        <div></div>
+    )
+}
