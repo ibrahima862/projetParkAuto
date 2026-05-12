@@ -11,14 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('paiements', function (Blueprint $table) {
-            $table->id();
-            $table->decimal('montant', 8, 2);
-            $table->date('date_paiement');
-            $table->enum('statut', ['effectuer', 'echouer']);
-            $table->foreignId('reservation_id')->constrained('reservations')->onDelete('cascade');
-            $table->timestamps();
-        });
+       Schema::create('paiements', function (Blueprint $table) {
+        $table->id();
+        $table->decimal('montant', 10, 2); 
+        $table->string('transaction_id')->unique()->nullable();
+        $table->string('methode_paiement')->nullable(); 
+        $table->enum('statut', ['en_attente', 'effectue', 'echoue', 'remboursement_en_attente','rembourse'])->default('en_attente');
+  
+        $table->foreignId('reservation_id')->nullable()->constrained('reservations')->onDelete('cascade');
+        $table->foreignId('abonnement_id')->nullable()->constrained('abonnements')->onDelete('cascade');
+        
+        $table->timestamp('date_paiement')->nullable();
+        $table->timestamps();
+    });
     }
 
     /**

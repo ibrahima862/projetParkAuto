@@ -9,23 +9,24 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+public function up(): void
 {
     Schema::create('parkings', function (Blueprint $table) {
         $table->id();
+        $table->foreignId('proprietaire_id')->constrained('users')->onDelete('cascade');
         $table->string('nom');
-        $table->string('pays')->default('Sénégal'); // Valeur par défaut pour ton marché cible [cite: 1]
-        $table->string('departement')->index(); // Indexé pour la recherche rapide [cite: 5]
+        $table->string('pays')->default('Sénégal'); 
+        $table->string('departement')->index();
         $table->string('quartier')->index();
-        $table->text('description')->nullable(); // 'text' permet des descriptions plus longues que 'string'
+        $table->text('description')->nullable(); 
         $table->decimal('latitude', 10, 7);
-        $table->decimal('longitude', 10, 7);
-        $table->unsignedInteger('capacite'); // Ne peut pas être négatif
-        $table->string('image')->nullable(); // Pour stocker le chemin de la photo du parking
+        $table->decimal('longitude', 11, 7);
+        $table->unsignedInteger('capacite');    
+        $table->string('image')->nullable();
+        $table->enum('statut', ['en_attente', 'valide', 'rejete'])->default('en_attente');
         $table->timestamps();
     });
 }
-
     /**
      * Reverse the migrations.
      */

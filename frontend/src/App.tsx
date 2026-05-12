@@ -1,13 +1,13 @@
-import { useState } from 'react'
-import { Route } from 'react-router-dom'
-import { RouterProvider } from 'react-router'
+// App.tsx
+import { RouterProvider } from 'react-router-dom' // <-- Ajoute "-dom"
 import { router } from './routes'
+import { ToastProvider } from './context/toastContext'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-     <RouterProvider router={router}/>
+    <ToastProvider>
+      <RouterProvider router={router} />
+    </ToastProvider>
   )
 }
 
